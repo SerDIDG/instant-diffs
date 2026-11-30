@@ -1,6 +1,6 @@
 {
 	"name": "instant-diffs",
-	"version": "6.12.1+build.1",
+	"version": "6.13.0+build.1",
 	"description": "A JavaScript tool that enhances MediaWiki diff links with interactive functionality.",
 	"keywords": [
 		"wikipedia",
@@ -56,7 +56,7 @@
 		"deploy-i18n:mediawiki": "cross-env PROJECT=mediawiki npm run deploy-i18n"
 	},
 	"engines": {
-		"node": ">=21.2.0"
+		"node": ">=26.12.1"
 	},
 	"devDependencies": {
 		"@fal-works/esbuild-plugin-global-externals": "^2.1.2",
@@ -82,6 +82,6 @@
 	},
 	"allowScripts": {
 		"esbuild@0.28.2": true,
-		"@swc/core@1.16.18": true
+		"@swc/core@1.16.22": true
 	}
 }

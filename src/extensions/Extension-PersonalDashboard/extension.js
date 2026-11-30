@@ -26,15 +26,26 @@ export const schema = {
  */
 const CONTEXT_SELECTORS = [
 	'.personal-dashboard-viewport',
-	'#personal-dashboard-teleport',
-	'#personal-dashboard-root',
 ];
 
 /**
  * Extension ready.
  */
 function ready() {
-	mw.hook( 'personaldashboard.recentactivity.listcard.loaded' ).add( process );
+	// Use mutation observer to detect changes in the DOM
+	const observer = new MutationObserver( process );
+	CONTEXT_SELECTORS.forEach( selector => {
+		const container = document.querySelector( selector );
+		if ( !container ) return;
+
+		observer.observe( container, {
+			childList: true,
+			subtree: true,
+		} );
+	} );
+
+	// Process the current DOM if it's already loaded
+	process();
 }
 
 /**
@@ -45,7 +56,7 @@ function process() {
 	if ( !utils.isAllowed() || $context.length === 0 ) return;
 
 	$context
-		.find( '.personal-dashboard-review-changes__card' )
+		.find( '.personal-dashboard-feed__card' )
 		.attr( 'data-instantdiffs-line', '' );
 
 	const options = JSON.stringify( { setClasses: 'clear' } );
