@@ -1,7 +1,7 @@
 /**
  * EXTENSION: PERSONAL DASHBOARD
  *
- * Adds support for links in the Review changes box.
+ * Adds support for links in the Review changes box via MutationObserver.
  * @see {@link https://www.mediawiki.org/wiki/Extension:PersonalDashboard}
  */
 
@@ -17,7 +17,9 @@ import './styles.less';
 export const schema = {
 	name: 'Extension-PersonalDashboard',
 	enabled: true,
-	onReady: ready,
+	hooks: {
+		'pageAdjustments': processPageAdjustments,
+	},
 };
 
 /**
@@ -29,9 +31,12 @@ const CONTEXT_SELECTORS = [
 ];
 
 /**
- * Extension ready.
+ * Processes special pages.
+ * @param {import('../id').InstantDiffsNamespace} id
  */
-function ready() {
+function processPageAdjustments( id ) {
+	if ( id.local.mwCanonicalSpecialPageName !== 'PersonalDashboard' ) return;
+
 	// Use mutation observer to detect changes in the DOM
 	const observer = new MutationObserver( process );
 	CONTEXT_SELECTORS.forEach( selector => {
@@ -53,7 +58,7 @@ function ready() {
  */
 function process() {
 	const $context = $( CONTEXT_SELECTORS.join( ',' ) );
-	if ( !utils.isAllowed() || $context.length === 0 ) return;
+	if ( $context.length === 0 ) return;
 
 	$context
 		.find( '.personal-dashboard-feed__card' )
